@@ -1,0 +1,24 @@
+
+# Version control
+.git/
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env
+
+# Javascript/Node
+node_modules/
+client/node_modules/
+client/dist/
+
+# Artifacts & Temp
+.gemini/
+brain/
+artifacts/
+tmp/

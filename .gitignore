@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+client/.env
+client/.env.*
+!client/.env.example
+
+# Node / Frontend build & Vercel cache
+client/node_modules/
+client/dist/
+client/.vercel/
+
+# Supabase local CLI cache
+supabase/.temp/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs, traces & ad-hoc output dumps
+*.log
+cloud_test_result.txt
+crash_logs.txt
+final_verify.txt
+full_trace.txt
+job_2_logs.txt
+latest_trace.txt
+output_*.txt
+recent_logs*.txt
+
+# Sample / copyrighted PDFs & generated sandbox outputs
+*.pdf
+outputs/
+sandbox/
+
+# One-off local probe / live-deploy debug scripts
+check_buckets.py
+create_dummy_pdf.py
+create_storage_bucket.py
+create_trap_pdf.py
+probe_models.py
+test_analysis.py
+test_api.py
+test_cloud.py
+test_edge_cases.py
+test_gemini.py
+test_hybrid_ingestion.py
+test_llm.py
+test_supabase.py
+test_trap.py
+test_upload.py
+verify_deployment.py

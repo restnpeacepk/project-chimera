@@ -1,0 +1,61 @@
+version: '3.9'
+
+services:
+  # Prefect Server
+  prefect-server:
+    image: prefecthq/prefect:2-latest
+    command: prefect server start --host 0.0.0.0
+    ports:
+      - "4200:4200"
+    environment:
+      - PREFECT_UI_URL=http://localhost:4200/api
+      - PREFECT_API_URL=http://0.0.0.0:4200/api
+    volumes:
+      - prefect-data:/root/.prefect
+
+  # Postgres Database (State Persistence)
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: chimera_user
+      POSTGRES_PASSWORD: chimera_password
+      POSTGRES_DB: chimera_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chimera_user -d chimera_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Vector Database (ChromaDB)
+  chromadb:
+    image: chromadb/chroma:latest
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma-data:/chroma/chroma
+    environment:
+      - IS_PERSISTENT=TRUE
+
+  # Chimera Backend Service (The App)
+  chimera-app:
+    build: .
+    volumes:
+      - ./chimera_backend:/app/chimera_backend
+    environment:
+      - POSTGRES_CONNECTION_STRING=postgresql://chimera_user:chimera_password@postgres:5432/chimera_db
+      - CHROMA_DB_URL=http://chromadb:8000
+      - PREFECT_API_URL=http://prefect-server:4200/api
+    depends_on:
+      - postgres
+      - chromadb
+      - prefect-server
+    command: tail -f /dev/null # Keep alive for development, will replace with worker start command later
+
+volumes:
+  prefect-data:
+  postgres-data:
+  chroma-data:
